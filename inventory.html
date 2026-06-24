@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Saniya Tools | Inventory</title>
+<link href="css/bootstrap.css" rel="stylesheet">
+<link href="css/revolution-slider.css" rel="stylesheet">
+<link href="css/slider-setting.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link type="text/css" rel="stylesheet" id="jssDefault" href="css/custom/theme-2.css"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<link href="css/responsive.css" rel="stylesheet">
+<link href="css/modern.css" rel="stylesheet">
+<link href="css/inventory.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon/s-logo.png">
+</head>
+
+<body class="home layout_changer inventory-page">
+<div class="page-wrapper body_wrapper">
+    <div class="preloader"></div>
+
+    <header class="main-header header-style-three">
+        <div class="header-top-one">
+            <div class="auto-container">
+                <div class="clearfix top-bar-bg">
+                    <div class="top-left top-links">
+                        <ul class="clearfix">
+                            <li><a><i class="flaticon-telephone-1"></i>0250-2450304</a></li>
+                            <li><a><i class="fa fa-mobile"></i>+91 9270116989</a></li>
+                            <li><a href="mailto:info@saniyatools.com"><i class="flaticon-email-filled-closed-envelope"></i>info@saniyatools.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-upper">
+            <div class="auto-container">
+                <div class="clearfix">
+                    <div class="pull-left logo-outer">
+                        <div class="logo-box">
+                            <div class="logo">
+                                <a href="index.html" title="Saniya Tools">
+                                    <img src="images/logo_saniya.png" alt="Saniya Tools"/>
+                                    <h4>(An ISO 9001:2008 Company)</h4>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-lower">
+            <div class="main-box">
+                <div class="auto-container">
+                    <div class="outer-container clearfix">
+                        <div class="nav-outer clearfix">
+                            <nav class="main-menu">
+                                <div class="navbar-header">
+                                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    </button>
+                                </div>
+                                <div class="navbar-collapse collapse clearfix">
+                                    <ul class="navigation clearfix">
+                                        <li><a href="index.html">Home</a></li>
+                                        <li><a href="about-us.html">About Us</a></li>
+                                        <li><a href="products.html">Products</a></li>
+                                        <li><a href="services.html">Services</a></li>
+                                        <li class="current active"><a href="inventory.html">Inventory</a></li>
+                                        <li><a href="#">Careers</a></li>
+                                        <li><a href="contact.html">Contact Us</a></li>
+                                    </ul>
+                                </div>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="inventory-hero">
+        <div class="auto-container">
+            <div class="row clearfix">
+                <div class="col-md-8 col-sm-12">
+                    <h1>Inventory Management</h1>
+                    <p>Track Saniya Tools stock, reorder levels, suppliers, locations, pricing, and movement history from one updateable browser dashboard.</p>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="inventory-actions">
+                        <button class="inventory-btn" id="addItemBtn"><i class="fa fa-plus"></i>Add Item</button>
+                        <a class="inventory-btn secondary" href="#tenderWorkspace"><i class="fa fa-file-text-o"></i>Tender</a>
+                        <button class="inventory-btn secondary" id="exportCsvBtn"><i class="fa fa-table"></i>CSV</button>
+                        <button class="inventory-btn secondary" id="exportJsonBtn"><i class="fa fa-download"></i>JSON</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="inventory-shell">
+        <div class="auto-container">
+            <section class="inventory-grid" aria-label="Inventory summary">
+                <div class="inventory-card"><span>Total SKUs</span><strong id="metricSkus">0</strong><small>Active inventory items</small></div>
+                <div class="inventory-card"><span>Total Units</span><strong id="metricUnits">0</strong><small>Available across locations</small></div>
+                <div class="inventory-card"><span>Stock Value</span><strong id="metricValue">0</strong><small>Based on purchase cost</small></div>
+                <div class="inventory-card"><span>Alerts</span><strong id="metricLow">0</strong><small>Low or out of stock</small></div>
+            </section>
+
+            <section class="inventory-toolbar" aria-label="Inventory filters">
+                <div class="inventory-field">
+                    <label for="inventorySearch">Search</label>
+                    <input id="inventorySearch" type="search" placeholder="Search SKU, tool, supplier, location">
+                </div>
+                <div class="inventory-field">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter"></select>
+                </div>
+                <div class="inventory-field">
+                    <label for="statusFilter">Status</label>
+                    <select id="statusFilter">
+                        <option value="all">All stock</option>
+                        <option value="ok">In stock</option>
+                        <option value="low">Low stock</option>
+                        <option value="out">Out of stock</option>
+                    </select>
+                </div>
+                <div class="inventory-field">
+                    <label for="sortFilter">Sort</label>
+                    <select id="sortFilter">
+                        <option value="name">Name</option>
+                        <option value="stock">Lowest stock</option>
+                        <option value="value">Highest value</option>
+                        <option value="status">Status</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="inventory-panel">
+                <div class="inventory-panel-header">
+                    <div>
+                        <h2>Stock Register</h2>
+                        <p>Add, edit, delete, and adjust inventory quantities instantly.</p>
+                    </div>
+                    <div class="inventory-actions">
+                        <button class="inventory-btn ghost" id="importJsonBtn"><i class="fa fa-upload"></i>Import JSON</button>
+                        <button class="inventory-btn ghost" id="resetDemoBtn"><i class="fa fa-refresh"></i>Reset Sample</button>
+                        <input class="file-input" id="importFile" type="file" accept="application/json,.json">
+                    </div>
+                </div>
+                <div class="inventory-table-wrap">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Stock</th>
+                                <th>Price</th>
+                                <th>Value</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="inventory-panel tender-panel" id="tenderWorkspace">
+                <div class="inventory-panel-header">
+                    <div>
+                        <h2>Tender Fulfilment</h2>
+                        <p>Enter tender requirements, compare against available inventory, calculate pending procurement, and generate a PDF-ready report.</p>
+                    </div>
+                    <div class="inventory-actions">
+                        <button class="inventory-btn ghost" id="clearTenderBtn"><i class="fa fa-eraser"></i>Clear</button>
+                        <button class="inventory-btn ghost" id="uploadTenderPdfBtn"><i class="fa fa-upload"></i>Import PDF</button>
+                        <button class="inventory-btn secondary" id="printTenderBtn"><i class="fa fa-file-pdf-o"></i>PDF Report</button>
+                        <button class="inventory-btn" id="commitTenderBtn"><i class="fa fa-check"></i>Commit Stock</button>
+                        <input class="file-input" id="tenderPdfFile" type="file" accept="application/pdf,.pdf">
+                    </div>
+                </div>
+
+                <div class="tender-body">
+                    <div class="tender-form-grid">
+                        <div class="inventory-field">
+                            <label for="tenderName">Tender Name</label>
+                            <input id="tenderName" placeholder="Railway workshop bolting tools supply">
+                        </div>
+                        <div class="inventory-field">
+                            <label for="tenderClient">Client</label>
+                            <input id="tenderClient" placeholder="Indian Railways / L&T / Client name">
+                        </div>
+                        <div class="inventory-field">
+                            <label for="tenderRef">Tender Ref</label>
+                            <input id="tenderRef" placeholder="Tender number / internal reference">
+                        </div>
+                        <div class="inventory-field">
+                            <label for="tenderGst">GST %</label>
+                            <input id="tenderGst" type="number" min="0" step="0.01" value="18">
+                        </div>
+                    </div>
+
+                    <div class="tender-line-editor">
+                        <div class="inventory-field">
+                            <label for="tenderItemSelect">Inventory Item</label>
+                            <select id="tenderItemSelect"></select>
+                        </div>
+                        <div class="inventory-field">
+                            <label for="tenderQuantity">Required Qty</label>
+                            <input id="tenderQuantity" type="number" min="1" step="1" value="1">
+                        </div>
+                        <div class="inventory-field">
+                            <label for="tenderNotes">Tender Notes</label>
+                            <input id="tenderNotes" placeholder="Size, model, delivery note, make">
+                        </div>
+                        <button class="inventory-btn" id="addTenderLineBtn" type="button"><i class="fa fa-plus"></i>Add Requirement</button>
+                    </div>
+
+                    <div class="tender-import-grid">
+                        <div class="tender-import-card">
+                            <div class="inventory-panel-header compact">
+                                <div>
+                                    <h3>Bulk Manual Entry</h3>
+                                    <p>Add many tender lines at once. Use one line per item.</p>
+                                </div>
+                                <button class="inventory-btn secondary" id="addBulkTenderBtn" type="button"><i class="fa fa-list"></i>Add Lines</button>
+                            </div>
+                            <div class="inventory-field">
+                                <label for="bulkTenderText">Format: SKU or item name, quantity, notes</label>
+                                <textarea id="bulkTenderText" placeholder="ST-HWT-001, 4, Hydraulic torque wrench&#10;Bolt Tensioner Kit - 5 nos - M72 application&#10;Impact Socket Set qty 12 for maintenance kit"></textarea>
+                            </div>
+                        </div>
+                        <div class="tender-import-card">
+                            <div class="inventory-panel-header compact">
+                                <div>
+                                    <h3>PDF Extraction</h3>
+                                    <p>Upload a text-based tender PDF and review extracted matches.</p>
+                                </div>
+                                <span class="inventory-pill low" id="pdfExtractStatus">No PDF</span>
+                            </div>
+                            <div class="pdf-preview" id="pdfExtractPreview">PDF extraction results will appear here. Scanned PDFs may not contain readable text.</div>
+                        </div>
+                    </div>
+
+                    <div class="tender-summary-grid" aria-label="Tender summary">
+                        <div class="inventory-card"><span>Fulfilment</span><strong id="tenderFulfilment">0%</strong><small>Available stock coverage</small></div>
+                        <div class="inventory-card"><span>Present Items</span><strong id="tenderPresent">0</strong><small>Units available now</small></div>
+                        <div class="inventory-card"><span>Pending Items</span><strong id="tenderPending">0</strong><small>Units to procure</small></div>
+                        <div class="inventory-card"><span>Tender Value</span><strong id="tenderValue">0</strong><small>Estimated quote incl. GST</small></div>
+                    </div>
+
+                    <div class="inventory-table-wrap">
+                        <table class="inventory-table tender-table">
+                            <thead>
+                                <tr>
+                                    <th>Requirement</th>
+                                    <th>Required</th>
+                                    <th>Present</th>
+                                    <th>Pending</th>
+                                    <th>Unit Cost</th>
+                                    <th>Quote</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tenderTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="tender-cost-grid">
+                        <div><span>Stock cost available</span><strong id="tenderAvailableCost">0</strong></div>
+                        <div><span>Pending procurement cost</span><strong id="tenderPendingCost">0</strong></div>
+                        <div><span>Gross margin estimate</span><strong id="tenderMargin">0</strong></div>
+                        <div><span>Report status</span><strong id="tenderStatus">Draft</strong></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="inventory-lower">
+                <div class="inventory-panel">
+                    <div class="inventory-panel-header">
+                        <div>
+                            <h2>Recent Movement</h2>
+                            <p>Stock updates and item edits are saved here.</p>
+                        </div>
+                    </div>
+                    <ul class="activity-list" id="activityList"></ul>
+                </div>
+                <div class="inventory-panel">
+                    <div class="inventory-panel-header">
+                        <div>
+                            <h2>Reorder Alerts</h2>
+                            <p>Items at or below reorder level.</p>
+                        </div>
+                    </div>
+                    <ul class="alert-list" id="lowStockList"></ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="inventory-modal" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="inventory-modal-card">
+            <div class="inventory-modal-head">
+                <h3 id="modalTitle">Add inventory item</h3>
+                <button class="icon-btn" id="closeModalBtn" type="button" title="Close"><i class="fa fa-close"></i></button>
+            </div>
+            <form id="itemForm">
+                <div class="inventory-form-grid">
+                    <div>
+                        <label for="itemId">SKU</label>
+                        <input id="itemId" required>
+                    </div>
+                    <div>
+                        <label for="itemName">Item Name</label>
+                        <input id="itemName" required>
+                    </div>
+                    <div>
+                        <label for="itemCategory">Category</label>
+                        <select id="itemCategory"></select>
+                    </div>
+                    <div id="newCategoryWrap" style="display:none;">
+                        <label for="newCategory">New Category</label>
+                        <input id="newCategory">
+                    </div>
+                    <div>
+                        <label for="itemSupplier">Supplier</label>
+                        <input id="itemSupplier">
+                    </div>
+                    <div>
+                        <label for="itemLocation">Location</label>
+                        <input id="itemLocation" placeholder="Rack, bin, store room">
+                    </div>
+                    <div>
+                        <label for="itemQuantity">Quantity</label>
+                        <input id="itemQuantity" type="number" min="0" step="1">
+                    </div>
+                    <div>
+                        <label for="itemReorder">Reorder Level</label>
+                        <input id="itemReorder" type="number" min="0" step="1">
+                    </div>
+                    <div>
+                        <label for="itemUnitCost">Purchase Cost</label>
+                        <input id="itemUnitCost" type="number" min="0" step="0.01">
+                    </div>
+                    <div>
+                        <label for="itemSellPrice">Selling Price</label>
+                        <input id="itemSellPrice" type="number" min="0" step="0.01">
+                    </div>
+                    <div class="full">
+                        <label for="itemNotes">Notes</label>
+                        <textarea id="itemNotes" placeholder="Condition, compatible models, vendor notes"></textarea>
+                    </div>
+                </div>
+                <div class="inventory-modal-foot">
+                    <button class="inventory-btn ghost" id="cancelModalBtn" type="button">Cancel</button>
+                    <button class="inventory-btn" type="submit">Save Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="inventoryToast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="js/jquery.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.fancybox.pack.js"></script>
+<script src="js/owl.js"></script>
+<script src="js/wow.js"></script>
+<script src="js/script.js"></script>
+<script src="js/modern.js"></script>
+<script src="js/inventory.js"></script>
+</body>
+</html>
